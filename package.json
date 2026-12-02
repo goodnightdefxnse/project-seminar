@@ -1,0 +1,16 @@
+{
+  "name": "project-seminar",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "workspaces": [
+    "angular-app",
+    "vue-app"
+  ],
+  "scripts": {
+    "dev:angular": "npm run start -w angular-app",
+    "dev:vue": "npm run dev -w vue-app",
+    "build": "npm run build -w angular-app && npm run build -w vue-app",
+    "build:pages": "npm run build && node scripts/prepare-pages.mjs"
+  }
+}

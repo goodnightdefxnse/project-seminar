@@ -1,0 +1,44 @@
+<div class="wrap">
+  <p class="breadcrumb"><a routerLink="/">Home</a> / Catalog</p>
+  <div class="catalog">
+    <button #filterToggle class="btn outline filters-toggle" type="button" aria-controls="catalog-filters"
+      [attr.aria-expanded]="filtersOpen()" (click)="filtersOpen.set(!filtersOpen())">
+      {{ filtersOpen() ? 'Hide filters' : 'Filters' }}
+    </button>
+    <aside id="catalog-filters" class="filter" [class.filters-open]="filtersOpen()">
+      <h2>Filters</h2>
+      <label>Category<select #categoryInput [value]="category()" (change)="setCategory(categoryInput.value)">
+        <option value="">All categories</option>
+        @for (option of categories; track option[0]) {<option [value]="option[0]">{{ option[1] }}</option>}
+      </select></label>
+      <label>Brand<select #brandInput [value]="brand()" (change)="brand.set(brandInput.value)">
+        <option value="" [selected]="!brand()">All brands</option>
+        @for (option of brands(); track option) {<option [value]="option" [selected]="brand() === option">{{ option }}</option>}
+      </select></label>
+      <label>Color<select #colorInput [value]="color()" (change)="color.set(colorInput.value)">
+        <option value="" [selected]="!color()">All colors</option>
+        @for (option of colors(); track option) {<option [value]="option" [selected]="color() === option">{{ option }}</option>}
+      </select></label>
+      <button class="btn filters-toggle" type="button" (click)="filtersOpen.set(false); filterToggle.focus()">Show products</button>
+    </aside>
+    <section>
+      <div class="tools">
+        <h1>{{ shop.status() === 'ready' ? 'Products: ' + matches().length : 'Products' }}</h1>
+        <select #sortInput [value]="order()" (change)="order.set(sortInput.value)" aria-label="Sort products">
+          <option value="">Default order</option><option value="asc">Price: Low to High</option><option value="desc">Price: High to Low</option><option value="name">Name</option>
+        </select>
+      </div>
+      <catalog-status />
+      @if (shop.status() === 'ready' && !matches().length) {<p class="status">No products match these filters.</p>}
+      <div class="grid catalog-grid">@for (item of items(); track item.id) {<product-card [item]="item" />}</div>
+      @if (pages() > 1) {
+        <div class="pagination" aria-label="Pagination">
+          <button type="button" class="plain" [disabled]="page() === 1" aria-label="Previous page" (click)="page.set(page() - 1)">‹</button>
+          <span>{{ page() }} / {{ pages() }}</span>
+          <button type="button" class="plain" [disabled]="page() === pages()" aria-label="Next page" (click)="page.set(page() + 1)">›</button>
+        </div>
+      }
+    </section>
+  </div>
+</div>
+

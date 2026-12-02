@@ -1,0 +1,43 @@
+<section class="hero"><div class="wrap hero-inner">
+  <div><p class="kicker">Pro. Beyond.</p><h1>iPhone 14 <strong>Pro</strong></h1>
+    <p>Created to change everything for the better. For everyone.</p>
+    <a class="btn outline" routerLink="/catalog" [queryParams]="{ category: 'phones' }">Shop Now</a>
+  </div>
+  <div class="phone" aria-hidden="true"></div>
+</div></section>
+<div class="promos">
+  @for (promo of promos(); track promo.title) {
+    <a routerLink="/catalog" [queryParams]="{ category: promo.category }">
+      @if (promo.picture) {<img [src]="promo.picture" alt="" loading="lazy">}
+      <span>{{ promo.title }}</span>
+    </a>
+  }
+</div>
+<section class="band"><div class="wrap block">
+  <h2 class="heading">Browse By Category</h2>
+  <div class="cats">
+    @for (category of categories; track category[0]; let index = $index) {
+      <a routerLink="/catalog" [queryParams]="{ category: category[0] }"><span aria-hidden="true">{{ symbols[index] }}</span>{{ category[1] }}</a>
+    }
+  </div>
+</div></section>
+<section class="wrap block" aria-label="Products">
+  <div class="tabs">
+    @for (name of tabs; track name) {
+      <button type="button" [class.active]="tab() === name" [attr.aria-pressed]="tab() === name" (click)="tab.set(name)">{{ name }}</button>
+    }
+  </div>
+  <catalog-status />
+  <div class="grid">@for (item of items(); track item.id) {<product-card [item]="item" />}</div>
+</section>
+@if (deals().length) {
+  <section class="band"><div class="wrap block">
+    <h2 class="heading">More to Explore</h2>
+    <div class="grid">@for (item of deals(); track item.id) {<product-card [item]="item" />}</div>
+  </div></section>
+}
+<section class="sale">
+  <h2>Explore the Store</h2><p>Find your next device in the catalog.</p>
+  <a class="btn outline" routerLink="/catalog">Shop Now</a>
+</section>
+

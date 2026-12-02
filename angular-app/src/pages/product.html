@@ -1,0 +1,50 @@
+<div class="wrap">
+  <p class="breadcrumb"><a routerLink="/">Home</a> / <a routerLink="/catalog">Catalog</a> / {{ item()?.name || 'Product' }}</p>
+  <catalog-status />
+  @if (shop.status() === 'ready' && !item()) {<p class="status">Product not found.</p>}
+  @if (item(); as product) {
+    <section class="detail block">
+      <div class="gallery">
+        <div class="thumbs">
+          @for (image of product.pictures; track image; let index = $index) {
+            <button type="button" [attr.aria-label]="'Image ' + (index + 1)" [attr.aria-pressed]="picture() === index" (click)="picture.set(index)"><img [src]="image" alt=""></button>
+          }
+        </div>
+        @if (product.pictures[picture()]; as image) { <img class="detail-image" [src]="image" [alt]="product.name"> }
+        @else {<span class="detail-image missing">No image</span>}
+      </div>
+      <div>
+        <h1>{{ product.name }}</h1><p class="heading">{{ priceLabel.format(product.price) }}</p>
+        @if (product.color) {<p>Color: {{ product.color }}</p>}
+        @if (product.description) {<p>{{ product.description }}</p>}
+        <div class="actions">
+          <button class="btn outline" type="button" [attr.aria-pressed]="favorite()" (click)="shop.toggleFavorite(product.id)">{{ favorite() ? 'Remove from Favorites' : 'Add to Favorites' }}</button>
+          <button class="btn" type="button" (click)="shop.change(product.id, 1)">Add to Cart</button>
+        </div>
+        @if (shop.quantities()[product.id]; as count) {<p role="status">In your cart: {{ count }}</p>}
+      </div>
+    </section>
+  }
+</div>
+@if (item(); as product) {
+  <section class="band"><div class="wrap block"><div class="specs">
+    <h2 class="heading">Details</h2>
+    <dl><div><dt>Brand</dt><dd>{{ product.brand }}</dd></div>
+      @if (product.color) {<div><dt>Color</dt><dd>{{ product.color }}</dd></div>}
+      @for (spec of product.specs; track $index) {<div><dt>{{ spec.name }}</dt><dd>{{ spec.value }}</dd></div>}
+    </dl>
+  </div></div></section>
+  @if (product.rating) {
+    <section class="wrap block">
+      <h2 class="heading">Reviews</h2>
+      <p><strong>{{ product.rating }} / 5</strong> · {{ product.reviews }} reviews</p>
+    </section>
+  }
+}
+@if (related().length) {
+  <section class="wrap block">
+    <h2 class="heading">Related Products</h2>
+    <div class="grid">@for (product of related(); track product.id) {<product-card [item]="product" />}</div>
+  </section>
+}
+
