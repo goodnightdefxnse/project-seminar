@@ -22,7 +22,10 @@ const deals = computed(() => [...shop.products].sort((a, b) => a.price - b.price
       <p>Created to change everything for the better. For everyone.</p>
       <RouterLink class="btn outline" :to="{ path: '/catalog', query: { category: 'phones' } }">Shop Now</RouterLink>
     </div>
-    <div class="phone" aria-hidden="true"></div>
+    <div class="hero-phones" aria-hidden="true">
+      <div class="phone-back"><span></span><span></span><span></span></div>
+      <div class="phone"></div>
+    </div>
   </div></section>
   <div class="promos">
     <RouterLink v-for="promo in promotions" :key="promo.title" :to="{ path: '/catalog', query: { category: promo.category } }">

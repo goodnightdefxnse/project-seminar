@@ -49,3 +49,30 @@ footer{padding:58px 0;background:#000;color:#fff}.foot{display:grid;grid-templat
   .filters-toggle{display:inline-flex}
   .filter:not(.filters-open){display:none}
 }
+
+.hero-phones{position:relative;align-self:end;justify-self:center;width:min(100%,395px);height:515px}
+.hero-phones .phone,.phone-back{position:absolute;bottom:-38px;width:62%;height:100%;border-radius:42px}
+.hero-phones .phone{right:1%;border-bottom:7px solid #75697f;box-shadow:0 12px 35px #0e0a12}
+.phone-back{left:2%;bottom:-22px;border:4px solid #65566e;background:linear-gradient(150deg,#74647e,#43364d 42%,#28202d 89%);box-shadow:inset 0 0 5px #b19bb9,0 12px 48px #0e0912}
+.phone-back::before{content:'';position:absolute;top:3%;left:5%;width:58%;aspect-ratio:1;border:1px solid #a48cac;border-radius:22%;background:linear-gradient(130deg,#71607c,#524460)}
+.phone-back span{position:absolute;width:20%;aspect-ratio:1;border:3px solid #281f30;border-radius:50%;background:radial-gradient(circle at 54% 46%,#776c92 2%,#39304b 12%,#11111c 37%,#292033 58%,#504558 75%);box-shadow:0 0 0 2px #9983a4}
+.phone-back span:nth-child(1){top:6%;left:10%}
+.phone-back span:nth-child(2){top:12%;left:33%}
+.phone-back span:nth-child(3){top:18%;left:10%}
+.bonus{display:grid;gap:8px;margin-top:22px}
+.bonus-field{display:flex;align-items:center;gap:8px;border:1px solid #ccc;border-radius:7px;padding:5px}
+.bonus-field input{width:100%;min-width:0;border:0;background:white;color:#141414;padding:7px;line-height:1.35}
+.summary .bonus-field .btn{width:auto;margin:0;min-height:34px;padding:3px 14px}
+.summary-note{font-size:.875rem;color:#555}
+.summary-note:empty{margin:0}
+.order-prices{display:grid;gap:9px;margin:20px 0 0}
+.order-prices div{display:flex;justify-content:space-between;gap:12px}
+.order-prices dd{margin:0;text-align:right;white-space:nowrap}
+.order-total{border-top:1px solid #ddd;padding-top:12px;font-weight:700}
+.summary .btn:disabled{opacity:.5;cursor:default}
+.continue-shopping{display:block;text-align:center;text-decoration:underline;margin-top:12px;font-size:.875rem}
+@media(max-width:680px){
+  .hero-phones{width:min(100%,275px);height:300px}
+  .hero-phones .phone,.phone-back{border-radius:30px}
+  .summary{padding:18px}
+}

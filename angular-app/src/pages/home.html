@@ -3,7 +3,10 @@
     <p>Created to change everything for the better. For everyone.</p>
     <a class="btn outline" routerLink="/catalog" [queryParams]="{ category: 'phones' }">Shop Now</a>
   </div>
-  <div class="phone" aria-hidden="true"></div>
+  <div class="hero-phones" aria-hidden="true">
+    <div class="phone-back"><span></span><span></span><span></span></div>
+    <div class="phone"></div>
+  </div>
 </div></section>
 <div class="promos">
   @for (promo of promos(); track promo.title) {
